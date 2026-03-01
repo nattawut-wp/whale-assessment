@@ -1,65 +1,97 @@
-import Image from "next/image";
+import { mockAssets } from '@/lib/data';
+import AssetCard from '@/components/assets/AssetCard';
 
 export default function Home() {
+  const activeCount = mockAssets.filter(a => a.status === 'Active').length;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ maxWidth: 960, margin: '0 auto', padding: '60px 24px 40px' }}>
+
+      {/* Hero */}
+      <div style={{ marginBottom: 56, textAlign: 'center' }}>
+        <div style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          background: 'rgba(245,200,0,0.15)',
+          border: '1px solid rgba(237,217,122,0.7)',
+          borderRadius: 99,
+          padding: '5px 14px',
+          fontSize: 12,
+          fontWeight: 700,
+          color: '#A07830',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          marginBottom: 20,
+        }}>
+          ✦ Dashboard Overview
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 style={{
+          fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+          fontWeight: 900,
+          color: '#3D2800',
+          letterSpacing: '-1.5px',
+          lineHeight: 1.15,
+          margin: '0 0 16px',
+        }}>
+          Manage Your{' '}
+          <span style={{
+            background: 'linear-gradient(90deg, #C89F00, #F5C800)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}>
+            Assets
+          </span>
+        </h1>
+        <p style={{ color: '#A07830', fontSize: 17, maxWidth: 480, margin: '0 auto' }}>
+          Track, monitor, and manage all your company assets from one central dashboard.
+        </p>
+
+        {/* Stat chips */}
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 28, flexWrap: 'wrap' }}>
+          {[
+            { label: 'Total Assets', value: mockAssets.length, icon: '📊' },
+            { label: 'Active', value: activeCount, icon: '✅' },
+            { label: 'Departments', value: new Set(mockAssets.map(a => a.department)).size, icon: '🏢' },
+          ].map(stat => (
+            <div key={stat.label} style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              background: '#FFFDF0',
+              border: '1.5px solid #EDD97A',
+              borderRadius: 12,
+              padding: '8px 18px',
+              boxShadow: '0 2px 8px rgba(200,159,0,0.08)',
+            }}>
+              <span style={{ fontSize: 18 }}>{stat.icon}</span>
+              <div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: '#3D2800', lineHeight: 1 }}>{stat.value}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#A07830', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{stat.label}</div>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
+      </div>
+
+      {/* Section header */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+        <h2 style={{ fontSize: 18, fontWeight: 700, color: '#3D2800', margin: 0 }}>All Assets</h2>
+        <span style={{
+          fontSize: 12, fontWeight: 700, color: '#3D2800',
+          background: '#F5C800', borderRadius: 99, padding: '2px 10px',
+        }}>
+          {mockAssets.length}
+        </span>
+        <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, #EDD97A, transparent)' }} />
+      </div>
+
+      {/* Asset grid — uses Client Component for hover effects */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+        {mockAssets.map((asset) => (
+          <AssetCard key={asset.id} asset={asset} />
+        ))}
+      </div>
     </div>
   );
 }
